@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conectando con tu panel local…</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0B0B0D; color: #F4F6FA; margin: 0; padding: 40px 20px; text-align: center; }
+    main { max-width: 520px; margin: 40px auto; background: #141519; border: 1px solid #262932; border-radius: 14px; padding: 28px; }
+    h1 { margin-top: 0; font-size: 1.3rem; color: #FFD400; }
+    .btn { display: inline-block; margin-top: 16px; background: #FFD400; color: #0B0B0D; font-weight: 700; padding: 12px 20px; border-radius: 10px; text-decoration: none; }
+    .muted { color: #9CA3AF; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Volviendo al Panel de Reels</h1>
+    <p id="estado" class="muted">Redirigiendo a tu servidor local en el Mac…</p>
+    <a id="enlace" class="btn" href="http://localhost:8790/#analiticas" hidden>Continuar en el panel local</a>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var state = params.get("state") || "";
+      var red = params.get("red") || "";
+      if (!red) {
+        if (state.indexOf("tt_") === 0) red = "tiktok";
+        else red = "instagram";
+      }
+      var destino = "http://localhost:8790/api/oauth/callback/" + red + window.location.search;
+      var enlace = document.getElementById("enlace");
+      var estado = document.getElementById("estado");
+      if (!params.get("code") && !params.get("error")) {
+        estado.textContent = "Esta página sirve de puente OAuth para el Panel de Reels local.";
+        enlace.textContent = "Abrir Panel de Reels";
+        enlace.hidden = false;
+        return;
+      }
+      enlace.href = destino;
+      enlace.hidden = false;
+      window.location.replace(destino);
+    })();
+  </script>
+</body>
+</html>
